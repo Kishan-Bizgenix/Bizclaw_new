@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "a36204f9-c5c0-4ca6-8cda-30a180266e53",
+      "agentId": "bizclaw-capital",
+      "sessionKey": "agent:bizclaw-capital:main",
+      "name": "Meeting Reminder",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1774506814212,
+      "updatedAtMs": 1774506814212,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-03-26T06:40:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: You have a meeting scheduled for 12:10 PM."
+      },
+      "state": {
+        "nextRunAtMs": 1774507200000,
+        "runningAtMs": 1774507200021
+      }
+    }
+  ]
+}

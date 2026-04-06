@@ -1,0 +1,111 @@
+{
+  "af4457888ebc2c839e95e999f4bab2bcabd5b7f095d8162daa57a55ef2f640c8": {
+    "deviceId": "af4457888ebc2c839e95e999f4bab2bcabd5b7f095d8162daa57a55ef2f640c8",
+    "publicKey": "H6fJRt0rjatLf_mABM0hUefDOq1SBJnL8RRf8nrBGLM",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "ylYwPcGFJyBmQG3MHjD0seKpKQYzbBZtLfgckG_gYe0",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773830403327,
+        "rotatedAtMs": 1773832008837,
+        "lastUsedAtMs": 1775128616624
+      }
+    },
+    "createdAtMs": 1773830403326,
+    "approvedAtMs": 1773830403326
+  },
+  "8f1582ef4266de7e8a7d4f811c0f7487005757e4457936ff26e0ba7272240b27": {
+    "deviceId": "8f1582ef4266de7e8a7d4f811c0f7487005757e4457936ff26e0ba7272240b27",
+    "publicKey": "ymCT_xqywltSE-nyhv2Al8s4r-HeW_4pnvEiQya4Jd4",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "myHwIhj0liPOZR4Gk_64tyTWVkI5QoTQXrEFHa2QqRQ",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773894820124,
+        "lastUsedAtMs": 1774242318553
+      }
+    },
+    "createdAtMs": 1773894820124,
+    "approvedAtMs": 1773894820124
+  },
+  "417084f32ad9a218b6248ab221b892f03b47d04706d2e046fc6fd8f9c357c5fb": {
+    "deviceId": "417084f32ad9a218b6248ab221b892f03b47d04706d2e046fc6fd8f9c357c5fb",
+    "publicKey": "mp3bUAKPZj0xMb3ZJ2rZsuNhTJLG1Y04Pu-P70Wh1Bw",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "naXj5QnNWkFUiTYoUKTm_VWgwe5wl4xB5ImvrSZqqTE",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773979627015,
+        "lastUsedAtMs": 1775199469385
+      }
+    },
+    "createdAtMs": 1773979627015,
+    "approvedAtMs": 1773979627015
+  }
+}

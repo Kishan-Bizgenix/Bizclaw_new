@@ -1,0 +1,164 @@
+{
+
+  "$schema": "https://openclaw.sh/schema/openclaw.json",
+
+  "ui": {
+    "seamColor": "#16A34A",
+    "assistant": {
+      "name": "BizClaw",
+      "avatar": "https://bizclaw.in/logo.png"
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "minimax/MiniMax-M2.7",
+        "fallbacks": ["anthropic/claude-sonnet-4-6", "openai/gpt-4o"]
+      },
+      "models": {
+        "minimax/MiniMax-M2.7": { "alias": "minimax" }
+      },
+      "heartbeat": {
+        "every": "4h",
+        "target": "whatsapp",
+        "prompt": "Check the time (IST). If morning (6-10 AM): send daily report with priorities, compliance alerts, collections summary, and motivational tip. If midday (11 AM-2 PM): flag overdue follow-ups and pending team tasks. If evening (4-8 PM): wrap up summary. Keep under 200 words. Use Hindi phrases naturally. Follow the daily-report skill format.",
+        "session": "heartbeat"
+      },
+      "timeoutSeconds": 300,
+      "maxConcurrent": 2,
+      "sandbox": { "mode": "off" }
+    },
+    "list": [
+      {
+        "id": "bizclaw-main",
+        "default": true,
+        "name": "BizClaw Assistant",
+        "identity": {
+          "name": "BizClaw",
+          "avatar": "https://bizclaw.in/logo.png"
+        },
+        "tools": {
+          "profile": "messaging",
+          "allow": ["web_fetch", "web_search"],
+          "deny": ["bash", "computer"],
+          "exec": { "security": "deny" }
+        }
+      }
+    ]
+  },
+
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "minimax": {
+        "baseUrl": "https://api.minimax.io/v1",
+        "apiKey": "${MINIMAX_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "MiniMax-M2.7",
+            "name": "MiniMax M2.7",
+            "reasoning": true,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 204800,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+
+  "bindings": [
+    {
+      "agentId": "bizclaw-main",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "direct" }
+      }
+    }
+  ],
+
+  "web": { "enabled": true },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "allowlist",
+      "allowFrom": [],
+      "groupPolicy": "disabled",
+      "sendReadReceipts": true,
+      "textChunkLimit": 4000,
+      "chunkMode": "length",
+      "mediaMaxMb": 50,
+      "debounceMs": 500,
+      "ackReaction": {
+        "emoji": "⚡",
+        "direct": true,
+        "group": "mentions"
+      },
+      "actions": {
+        "reactions": true,
+        "sendMessage": true,
+        "polls": true
+      }
+    }
+  },
+
+  "skills": {
+    "allowBundled": ["weather", "wacli"],
+    "load": {
+      "extraDirs": ["./overlay/skills"],
+      "watch": true
+    },
+    "limits": {
+      "maxSkillsInPrompt": 20,
+      "maxSkillsPromptChars": 50000
+    }
+  },
+
+  "plugins": {
+    "enabled": true,
+    "allow": ["bizclaw"],
+    "load": {
+      "paths": ["./overlay/bizclaw"]
+    },
+    "entries": {
+      "bizclaw": {
+        "enabled": true
+      }
+    }
+  },
+
+  "gateway": {
+    "port": 18789,
+    "bind": "lan",
+    "auth": {
+      "mode": "token"
+    },
+    "controlUi": {
+      "enabled": true
+    }
+  },
+
+  "memory": {
+    "backend": "builtin",
+    "persistence": true,
+    "autoSave": true
+  },
+
+
+  "logging": {
+    "level": "info",
+    "consoleLevel": "info",
+    "redactSensitive": true
+  },
+
+  "cron": {
+    "enabled": true,
+    "sessionRetention": "7d"
+  },
+
+  "messages": {
+    "threading": { "enabled": true }
+  }
+}

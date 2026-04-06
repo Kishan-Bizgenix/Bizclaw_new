@@ -1,0 +1,38 @@
+{
+  "ea4618519dc0b65eaf84b22344cc7f6106bad8809f3ae389b721520bc093b667": {
+    "deviceId": "ea4618519dc0b65eaf84b22344cc7f6106bad8809f3ae389b721520bc093b667",
+    "publicKey": "nkyHckkr0cWVTYD6W0eQIxlgAAivQN3VSLdonNhtdqQ",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "cKdiUHOgn8vfCcA33dlgj-0idvE5LZI8cl_Ij5X5Wng",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1774933663610,
+        "lastUsedAtMs": 1774936499693
+      }
+    },
+    "createdAtMs": 1774933663610,
+    "approvedAtMs": 1774933663610
+  }
+}

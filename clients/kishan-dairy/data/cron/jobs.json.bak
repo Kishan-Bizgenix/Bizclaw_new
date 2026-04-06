@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "a6e4b7be-a6cf-4716-a716-ef12159e1576",
+      "agentId": "bizclaw-kishan-dairy",
+      "sessionKey": "agent:bizclaw-kishan-dairy:main",
+      "name": "Dentist Appointment Reminder",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1775192656227,
+      "updatedAtMs": 1775192656227,
+      "schedule": {
+        "kind": "at",
+        "at": "2026-04-03T05:10:00.000Z"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: You have a dentist appointment at 10:45."
+      },
+      "state": {
+        "nextRunAtMs": 1775193000000,
+        "runningAtMs": 1775193000010
+      }
+    }
+  ]
+}

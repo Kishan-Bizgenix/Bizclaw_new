@@ -1,0 +1,55 @@
+{
+  "id": "bizclaw",
+  "name": "BizClaw Plugin",
+  "description": "Indian MSME business tools — GST lookup, Indian calendar, WhatsApp templates, and Bizgenix soul injection",
+  "version": "0.1.0",
+  "author": "Bizgenix AI Solutions Pvt. Ltd.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "soulFilePath": {
+        "type": "string",
+        "description": "Path to SOUL.md file for personality injection"
+      },
+      "gstApiEnabled": {
+        "type": "boolean",
+        "description": "Enable GST number validation API"
+      },
+      "tallyBaseUrl": {
+        "type": "string",
+        "description": "Base URL for the client's TallyPrime HTTP endpoint"
+      },
+      "tallyCompany": {
+        "type": "string",
+        "description": "Default TallyPrime company name to use for report queries"
+      },
+      "tallyTimeoutMs": {
+        "type": "integer",
+        "description": "Default timeout in milliseconds for TallyPrime requests"
+      }
+    }
+  },
+  "uiHints": {
+    "soulFilePath": {
+      "label": "Soul File Path",
+      "placeholder": "./overlay/soul/SOUL.md"
+    },
+    "gstApiEnabled": {
+      "label": "Enable GST Lookup",
+      "description": "Uses public API to validate GSTIN numbers"
+    },
+    "tallyBaseUrl": {
+      "label": "TallyPrime Base URL",
+      "placeholder": "http://127.0.0.1:9000"
+    },
+    "tallyCompany": {
+      "label": "Default Tally Company",
+      "placeholder": "CHAPMPION DEALERS (MUMBAI) PVT. LTD. (MUMBAI)- (FROM 1-APR-22 TO 31-MAR-25)"
+    },
+    "tallyTimeoutMs": {
+      "label": "Tally Timeout (ms)",
+      "placeholder": "8000"
+    }
+  }
+}

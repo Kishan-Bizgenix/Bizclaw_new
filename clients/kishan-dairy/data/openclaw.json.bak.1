@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.9",
+    "lastTouchedAt": "2026-03-30T05:50:58.904Z"
+  },
+  "env": {
+    "vars": {}
+  },
+  "logging": {
+    "level": "info",
+    "consoleLevel": "info",
+    "redactSensitive": "tools"
+  },
+  "update": {
+    "checkOnStart": false
+  },
+  "ui": {
+    "seamColor": "#16A34A",
+    "assistant": {
+      "name": "BizClaw",
+      "avatar": "⚡"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6",
+        "fallbacks": [
+          "openai/gpt-4o"
+        ]
+      },
+      "workspace": "${OPENCLAW_WORKSPACE_DIR}",
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "5m"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "timeoutSeconds": 300,
+      "heartbeat": {
+        "every": "4h",
+        "session": "heartbeat",
+        "target": "whatsapp",
+        "prompt": "Check the time (IST). If morning (6-10 AM): send daily report with priorities, compliance alerts, collections summary, and motivational tip. If midday (11 AM-2 PM): flag overdue follow-ups and pending team tasks. If evening (4-8 PM): wrap up summary. Keep under 200 words. Use Hindi phrases naturally. Follow the daily-report skill format."
+      },
+      "maxConcurrent": 2,
+      "sandbox": {
+        "mode": "off"
+      }
+    },
+    "list": [
+      {
+        "id": "bizclaw-kishan-dairy",
+        "default": true,
+        "name": "BizClaw Assistant",
+        "identity": {
+          "name": "BizClaw",
+          "avatar": "⚡"
+        },
+        "tools": {
+          "profile": "messaging",
+          "alsoAllow": [
+            "cron",
+            "web_fetch",
+            "web_search"
+          ],
+          "deny": [
+            "bash",
+            "computer"
+          ],
+          "exec": {
+            "security": "deny"
+          }
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "bizclaw-kishan",
+      "match": {
+        "channel": "whatsapp"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "cron": {
+    "enabled": true,
+    "sessionRetention": "7d"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "web": {
+    "enabled": true
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "sendReadReceipts": true,
+      "dmPolicy": "allowlist",
+      "selfChatMode": true,
+      "allowFrom": [
+        "+919724489521"
+      ],
+      "groupPolicy": "disabled",
+      "textChunkLimit": 4000,
+      "chunkMode": "length",
+      "ackReaction": {
+        "emoji": "⚡",
+        "direct": true,
+        "group": "mentions"
+      },
+      "debounceMs": 500,
+      "mediaMaxMb": 50,
+      "actions": {
+        "reactions": true,
+        "sendMessage": true,
+        "polls": true
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "bind": "lan",
+    "controlUi": {
+      "enabled": true,
+      "root": "./overlay/control-ui",
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ]
+    },
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    }
+  },
+  "memory": {
+    "backend": "builtin",
+    "citations": "auto"
+  },
+  "skills": {
+    "allowBundled": [
+      "weather",
+      "wacli"
+    ],
+    "load": {
+      "extraDirs": [
+        "./overlay/skills"
+      ],
+      "watch": true
+    },
+    "limits": {
+      "maxSkillsInPrompt": 20,
+      "maxSkillsPromptChars": 50000
+    },
+    "entries": {
+      "voice-receipt": {
+        "enabled": false
+      },
+      "collection-tracker": {
+        "enabled": false
+      },
+      "compliance-calendar": {
+        "enabled": false
+      },
+      "customer-crm": {
+        "enabled": false
+      },
+      "daily-report": {
+        "enabled": false
+      },
+      "expense-tracker": {
+        "enabled": false
+      },
+      "follow-up-engine": {
+        "enabled": false
+      },
+      "friend-reminders": {
+        "enabled": false
+      },
+      "gst-reminder": {
+        "enabled": false
+      },
+      "indian-business": {
+        "enabled": false
+      },
+      "inventory-alerts": {
+        "enabled": false
+      },
+      "notes-memory": {
+        "enabled": false
+      },
+      "onboarding-wizard": {
+        "enabled": false
+      },
+      "party-ledger": {
+        "enabled": false
+      },
+      "scale-with-ai": {
+        "enabled": false
+      },
+      "smart-reminders": {
+        "enabled": false
+      }
+    }
+  },
+  "plugins": {
+    "enabled": true,
+    "allow": [
+      "bizclaw",
+      "whatsapp"
+    ],
+    "load": {
+      "paths": [
+        "./overlay/bizclaw"
+      ]
+    },
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      },
+      "bizclaw": {
+        "enabled": true
+      }
+    }
+  }
+}

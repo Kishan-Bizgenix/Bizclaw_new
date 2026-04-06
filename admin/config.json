@@ -1,0 +1,9 @@
+{
+    "port":  18800,
+    "bind":  "127.0.0.1",
+    "adminPasswordHash":  "$2a$10$aoqI36MbPw.RkiLCcENGbuRJCW74dXSf0NEOjeqSQNyQRvgcB5b6m",
+    "sessionHours":  24,
+    "sessionCookieName":  "bizclaw_admin_session",
+    "clientsDir":  "../clients",
+    "backupsDir":  "../backups"
+}

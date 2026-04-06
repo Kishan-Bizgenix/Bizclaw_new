@@ -1,0 +1,37 @@
+# Build output
+build/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+clients/*/.env
+
+# Client data (sensitive)
+# clients/*/
+!clients/TEMPLATE/
+!clients/TEMPLATE/**
+# clients/*/data/
+clients/*/logs/
+clients/*/.env
+
+# Local tooling artifacts
+.playwright-cli/
+.local/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+**/auth-profiles.json
+clients/*/data/agents/**/auth-profiles.json
+
+.claude/worktrees/
+
+.claude/worktrees/

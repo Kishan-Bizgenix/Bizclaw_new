@@ -1,0 +1,35 @@
+services:
+  bizclaw:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: bizclaw-${CLIENT_ID:-default}
+    restart: unless-stopped
+    ports:
+      - "${BIZCLAW_PORT:-18789}:18789"
+    volumes:
+      - ../clients/${CLIENT_ID}/data:/data
+    environment:
+      - NODE_ENV=production
+      - OPENCLAW_STATE_DIR=/data
+      - OPENCLAW_CONFIG_PATH=/data/openclaw.json
+      - OPENCLAW_WORKSPACE_DIR=/data/workspace
+      - OPENCLAW_GATEWAY_PORT=18789
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENCLAW_GATEWAY_TOKEN=${GATEWAY_TOKEN:-}
+      - CLIENT_NAME=${CLIENT_NAME:-BizClaw Client}
+      - CLIENT_BUSINESS=${CLIENT_BUSINESS:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+    env_file:
+      - ../.env
+    command:
+      - node
+      - openclaw.mjs
+      - gateway
+      - --allow-unconfigured
+      - --bind
+      - lan
+      - --port
+      - "18789"
